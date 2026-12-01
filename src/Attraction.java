@@ -29,6 +29,7 @@ public abstract class Attraction {
         this.servedHistory = new ArrayList<>();
     }
 
+    // 添加游客到排队队伍
     public void addVisitor(Visitor visitor){
         if (visitor == null) {
             System.out.println("Cannot add a null visitor.");
@@ -50,7 +51,6 @@ public abstract class Attraction {
         } else {
             Visitor temp = waitingLine.get(0);
             waitingLine.remove(0); 
-            System.out.println("ID: " + temp.getId() + " name: " + temp.getName() + " 已成功移除！");
             return temp;
         }
     }
@@ -88,11 +88,12 @@ public abstract class Attraction {
         return cycleCount;
     }
 
-    // waitingLine的getter方法
+    // waitingLine的getter方法,返回一个新列表，修改它不会影响Attraction内部的等待队列
     public ArrayList<Visitor> getWaitingLine(){
-        return waitingLine;
+        return new ArrayList<Visitor>(waitingLine);
     }
-
+    
+    // 更改操作员
     public void setOperator(Staff operator){
         if (operator != null){
             this.operator = operator;
@@ -106,30 +107,24 @@ public abstract class Attraction {
 
     public void addToServedHistory(Visitor visitor){
         if (visitor == null){
-            System.out.println("visitor 为空，请重新输入");
             return;
         } else {
             servedHistory.add(visitor);
-            System.out.println("游客： ID：" + visitor.getId() + " Name: " + visitor.getName() + " 已成功加入服务历史记录");
         }
+        
     }
 
+    // 判断改名游客是否已经存在在servedHistory中
     public boolean hasServedVisitor(Visitor visitor){
         if (visitor == null){
             System.out.println("visitor为空，请重新输入");
             return false;
         }
-        if (servedHistory.contains(visitor)){
-            System.out.println("该游客曾经接受过此项目的服务。");
-            return true;
-        } else {
-            System.out.println("该游客尚无此项目的服务记录。");
-            return false;
-        }
+        return servedHistory.contains(visitor);
     }
 
+    // 输出等待排队的数量
     public int getServedHistoryCount(){
-        System.out.println("该项目服务记录数量为 " + servedHistory.size());
         return servedHistory.size();
     }
 
@@ -203,16 +198,16 @@ public abstract class Attraction {
                 Visitor temp = removeNextVisitor();
                 addToServedHistory(temp);
                 if (serviceCount == 1){
-                    System.out.print(temp);
+                    System.out.print(temp.getId() + " " + temp.getName());
                 } else {
-                    System.out.print(temp + ", ");
+                    System.out.print(temp.getId() + " " + temp.getName() + ", ");
                 }
                 serviceCount --;
             }
             
         }
         cycleCount ++;
-        System.out.println("本轮服务人数： " + servedCount);
+        System.out.println("\n本轮服务人数： " + servedCount);
         System.out.println("累计运行次数： " + getCycleCount());
     }
 }

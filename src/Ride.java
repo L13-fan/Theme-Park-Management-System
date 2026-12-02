@@ -1,5 +1,8 @@
-public class Ride extends Attraction {
+public class Ride extends Attraction implements Inspection{
     private boolean closedForInspection;
+    private boolean safetyEquipmentWorking;
+    private boolean equipmentWorking;
+
     public Ride(String name, String identifier, int maxBatchSize){
         super(name, identifier, maxBatchSize);
     }
@@ -9,9 +12,27 @@ public class Ride extends Attraction {
         return closedForInspection;
     }
 
+    public boolean isSafetyEquipmentWorking(){
+        return safetyEquipmentWorking;
+    }
+
+    public boolean isEquipmentWorking(){
+        return equipmentWorking;
+    }
+
     // 设施状态的setter方法
     public void setClosedForInspection(boolean closedForInspection){
         this.closedForInspection = closedForInspection;
+    }
+
+    // 安全装置setter方法
+    public void setSafetyEquipmentWorking(boolean safetyEquipmentWorking){
+        this.safetyEquipmentWorking = safetyEquipmentWorking;
+    }
+
+    // 设备状态 setter 方法
+    public void setEquipmentWorking(boolean equipmentWorking){
+        this.equipmentWorking = equipmentWorking;
     }
 
     // 重写运行周期方法
@@ -37,5 +58,15 @@ public class Ride extends Attraction {
         }
 
         processServiceCycle();
+    }
+
+    // 重写检查方法
+    @Override
+    public boolean inspect(){
+        boolean passed = safetyEquipmentWorking && equipmentWorking;
+
+        setClosedForInspection(!passed);
+
+        return passed;
     }
 }

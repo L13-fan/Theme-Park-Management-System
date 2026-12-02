@@ -108,5 +108,25 @@ public class App {
 
         // 测试添加null设施
         parkManager.addAttraction(null);
+
+        // 
+        ThemeParkManager manager = new ThemeParkManager();
+        Ride ride = new Ride("过山车", "R001", 10);
+        ride.setSafetyEquipmentWorking(true);
+        ride.setEquipmentWorking(true);
+
+        Restroom restroom = new Restroom("东区卫生间", "F001", "东区", true, false);
+
+        manager.addInspectionTarget(ride);
+        manager.addInspectionTarget(restroom);
+
+        System.out.println("====园区设施检查====");
+        manager.inspectAll();
+
+        ride.setEquipmentWorking(false);
+        System.out.println(ride.inspect());
+
+        ride.setEquipmentWorking(true);
+        System.out.println(ride.inspect());
     }
 }

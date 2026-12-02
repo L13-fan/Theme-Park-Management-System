@@ -1,3 +1,3 @@
 public interface Inspection {
-    void inspect();
+    boolean inspect();
 }

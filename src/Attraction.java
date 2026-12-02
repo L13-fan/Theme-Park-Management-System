@@ -3,9 +3,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 
-public abstract class Attraction {
-    private String name;
-    private String identifier;
+public abstract class Attraction extends ParkComponent{
     private ArrayList<Visitor> waitingLine;
     private int maxBatchSize;
     private ArrayList<Visitor> servedHistory;
@@ -13,17 +11,11 @@ public abstract class Attraction {
     private int cycleCount;
 
     public Attraction(String name, String identifier, int maxBatchSize){
-        if (name == null || name.isBlank()){
-            throw new IllegalArgumentException("name不能为空，或者为空");
-        }
-        if (identifier == null || identifier.isBlank()){
-            throw new IllegalArgumentException("identifier不能为空，或者为空");
-        }
+        super(name, identifier);
         if (maxBatchSize <= 0){
             throw new IllegalArgumentException("MAx batch size必须大于0");
         }
-        this.name = name;
-        this.identifier = identifier;
+        
         this.waitingLine = new ArrayList<>();
         this.maxBatchSize = maxBatchSize;
         this.servedHistory = new ArrayList<>();
@@ -65,14 +57,6 @@ public abstract class Attraction {
                 System.out.println("ID: " + visitor.getId() + " | Name: " + visitor.getName());
             }
         }
-    }
-
-    public String getName(){
-        return name;
-    }
-
-    public String getIdentifier(){
-        return identifier;
     }
 
     public int getMaxBatchSize(){

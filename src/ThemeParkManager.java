@@ -1,15 +1,18 @@
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 
 public class ThemeParkManager {
     private HashMap<String, Attraction> attractions;
     private HashSet<Visitor> uniqueVisitors;
+    private ArrayList<Inspection> inspectionTargets;
 
     // 构造方法，初始化HashMap和HashSet
     public ThemeParkManager(){
         this.attractions = new HashMap<>();
         this.uniqueVisitors = new HashSet<>();
+        inspectionTargets = new ArrayList<>();
     }
 
     // 添加设施对象方法
@@ -62,5 +65,18 @@ public class ThemeParkManager {
         }
         return uniqueVisitors.size();
     }
+    
+    // 添加到InspectionTarget
+    public void addInspectionTarget(Inspection target){
+        inspectionTargets.add(target);
+    }
+
+    // 统一检查所有需要检查的对象
+    public void inspectAll(){
+        for (Inspection inspection : inspectionTargets){
+            System.out.println(inspection.inspect());
+        }
+    }
+
 
 }

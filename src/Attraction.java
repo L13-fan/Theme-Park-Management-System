@@ -83,6 +83,11 @@ public abstract class Attraction {
         return operator;
     }
 
+    // servedHistory的getter方法,返回一个新列表，修改它不会影响Attraction内部的历史记录
+    public ArrayList<Visitor> getServedHistory(){
+        return new ArrayList<Visitor>(servedHistory);
+    }
+
     // cycleCount 的getter方法
     public int getCycleCount(){
         return cycleCount;

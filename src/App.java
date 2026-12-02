@@ -14,6 +14,8 @@ public class App {
         visitorList.add(new Visitor("00204", "Emma", 12));
         visitorList.add(new Visitor("00205", "David",27,"VIP Ticket"));
         
+        ThemeParkManager parkManager = new ThemeParkManager();
+
         for (Staff staff: staffList){
             System.out.println(staff);
         }
@@ -31,6 +33,7 @@ public class App {
         // 测试是否支持取消工作人员，以及没有工作人员是否可以运行
         magicShow.setOperator(null);
         magicShow.runCycle();
+        magicShow.setOperator(staffList.get(1));
         magicShow.addVisitor(visitorList.get(1));
         magicShow.addVisitor(visitorList.get(3));
         magicShow.addVisitor(visitorList.get(4));
@@ -78,5 +81,32 @@ public class App {
         System.out.println(" ");
         System.out.println("===按姓名和年龄排序展示历史记录===");
         thunderCoaster.displayServedHistoryByName();
+
+        // 将magicShow和thunderCoaster添加到parkManager
+        parkManager.addAttraction(magicShow);
+        parkManager.addAttraction(thunderCoaster);
+
+        // 按ID查找设施
+
+        System.out.println(parkManager.findAttraction("R001").getName());
+        System.out.println(parkManager.findAttraction("S001").getName());
+        
+        // 获取该设施的服务记录数
+        int showCount = parkManager.findAttraction("S001").getServedHistoryCount();
+        System.out.println("Magic Show 服务数为 ： " + showCount);
+        int rideCount = parkManager.findAttraction("R001").getServedHistoryCount();
+        System.out.println("游乐设施服务数为：" +  rideCount);
+
+        // 统计全园不重复游客人数
+        System.out.println("全园不重复游客人数为： " + parkManager.getUniqueVisitorCount());
+    
+        // 测试是否可以重复添加已经注册过的设施
+        parkManager.addAttraction(magicShow);
+
+        // 测试查找不存在ID
+        System.out.println(parkManager.findAttraction("X9909"));
+
+        // 测试添加null设施
+        parkManager.addAttraction(null);
     }
 }

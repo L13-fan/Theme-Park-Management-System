@@ -7,8 +7,8 @@ public class Staff {
     private final int workYears;
 
     public Staff(String id, String name, int age, String position, String department, int workYears){
-        if (id == null || !(id.matches("[0-9]+"))){
-            throw new IllegalArgumentException("ID必须由数字组成");
+        if (id == null || !(id.matches("S[0-9]+"))){
+            throw new IllegalArgumentException("Staff ID必须以S开头，后面跟数字");
         }
         if (name == null || name.isBlank()){
             throw new IllegalArgumentException("name不能为空或null");

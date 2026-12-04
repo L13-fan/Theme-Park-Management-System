@@ -81,6 +81,16 @@ public abstract class Attraction extends ParkComponent{
     public ArrayList<Visitor> getWaitingLine(){
         return new ArrayList<Visitor>(waitingLine);
     }
+
+    // 把恢复出来的 Visitor 加入真正的waitingLine队列
+    public void restoreWaitingVisitor(Visitor visitor){
+        waitingLine.add(visitor);
+    }
+
+    // 把恢复出来的 Visitor 加入真正的servedHistory队列
+    public void restoreServedVisitor(Visitor visitor) {
+        servedHistory.add(visitor);
+    }
     
     // 更改操作员
     public void setOperator(Staff operator){

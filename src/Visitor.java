@@ -5,8 +5,8 @@ public class Visitor implements Comparable<Visitor>{
     private final String ticketType;
 
     public Visitor(String id, String name, int age, String ticketType){
-        if (id == null || !id.matches("[0-9]+")){
-            throw new IllegalArgumentException("ID必须大于0");
+        if (id == null || !id.matches("V[0-9]+")){
+            throw new IllegalArgumentException("Visitor ID必须以V开头，后面跟数字");
         }
         if (age <= 0){
             throw new IllegalArgumentException("年龄必须大于0");

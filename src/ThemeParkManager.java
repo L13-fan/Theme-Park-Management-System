@@ -17,6 +17,7 @@ public class ThemeParkManager {
     private HashMap<String, String> operatorRelations;
     private HashMap<String, ArrayList<String>> waitingLineRelation;
     private HashMap<String, ArrayList<String>> servedHistoryRelation;
+    private ArrayList<InspectionRecord> inspectionHistory;
 
     // 构造方法，初始化HashMap和HashSet
     public ThemeParkManager(){
@@ -28,6 +29,7 @@ public class ThemeParkManager {
         this.operatorRelations = new HashMap<>();
         this.waitingLineRelation = new HashMap<>();
         this.servedHistoryRelation = new HashMap<>();
+        this.inspectionHistory = new ArrayList<>();
     }
 
     // Attraction 的getter 方法, 返回副本，只能查看设施，而不能直接修改管理器内部的 HashMap
@@ -100,7 +102,7 @@ public class ThemeParkManager {
     }
 
     // Visitors添加方法
-    public boolean  addVisitor(Visitor visitor){
+    public boolean addVisitor(Visitor visitor){
         if (visitor == null){
             System.out.println("Visitor 不能为null");
             return false;
@@ -248,7 +250,7 @@ public class ThemeParkManager {
         operatorRelations.clear();
         waitingLineRelation.clear();
         servedHistoryRelation.clear();
-        
+
         try (BufferedReader reader = new BufferedReader(new FileReader(fileName))){
             String line;
             
@@ -452,7 +454,54 @@ public class ThemeParkManager {
         } catch (IOException e){
             System.out.println("读取文件失败" + e.getMessage());
         }
+
+        
     }
 
+    // 显示所有游客
+    public ArrayList<Visitor> getAllVisitors(){
+        return new ArrayList<>(visitors.values());
+    }
+    
+    // 显示所有工作人员
+    public ArrayList<Staff> getAllStaff(){
+        return new ArrayList<>(staffMap.values());
+    }
 
+    // 添加检查记录方法
+    public void addInspectionRecord(InspectionRecord record){
+        if (record != null){
+            inspectionHistory.add(record);
+        } else {
+            System.out.println("记录不能为空。");
+        }
+    }
+
+    // 查看检查记录的getter方法
+    public ArrayList<InspectionRecord> getInspectionHistory(){
+        return new ArrayList<>(inspectionHistory);
+    }
+
+    // 查找某条检查记录方法
+    public ArrayList<InspectionRecord> findInspectionHistory(String id){
+        ArrayList<InspectionRecord> records = new ArrayList<>();
+                
+
+        if (id == null || id.isBlank()){
+            System.out.println("请输入有效的设施ID");
+        } else {
+            if (inspectionHistory.isEmpty()){
+                System.out.println("暂无检查记录");
+            } else {
+                
+                for (InspectionRecord record : inspectionHistory){
+                    if (record.getFacilityId().equals(id)){
+                        records.add(record);
+                    }
+                }
+            }
+        }
+
+        return records;
+    }
 }
